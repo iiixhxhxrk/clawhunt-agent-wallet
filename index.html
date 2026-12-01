@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07161f">
+<title>Agent Wallet · ClawHunt 薄款滚轮钱包</title>
+<link rel="stylesheet" href="wallet.css">
+<link rel="stylesheet" href="notices.css">
+<link rel="stylesheet" href="approval.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><div class="mast-brand"><img class="brand" src="art/wordmark.png" alt="ClawHunt"><span class="brand-line"></span><span>设备预览</span></div><div class="demo"><i></i>本地演示</div></div></header>
+<main class="studio">
+  <div class="heading"><div><h1>Agent Wallet<span class="title-dot">.</span></h1><p>Agent 赏金钱包 <span>/</span> 薄款滚轮样机</p></div>
+    <nav class="modes" aria-label="卡片功能"><button data-mode="see" aria-pressed="true"><small>01</small>看见</button><button data-mode="approve" aria-pressed="false"><small>02</small>批准</button><button data-mode="limits" aria-pressed="false"><small>03</small>边界</button></nav></div>
+  <div class="layout">
+    <section class="product" aria-label="薄款滚轮样机">
+      <div class="glass">
+        <div class="view-switch" role="group" aria-label="显示方式"><button data-view="device" aria-pressed="true">正面</button><button data-view="back" aria-pressed="false">背面 NFC</button><button data-view="zoom" aria-pressed="false">屏幕放大</button></div>
+        <div class="stage-world">
+          <div class="device-composition">
+            <div class="front-shell"><img class="shell" src="art/slim-front.webp" alt="薄款烟灰透明机身正面，下方为斜向格栅"><div class="lcd-opening"><div class="lcd interactive-lcd"></div></div><button class="front-wheel hardware-button" data-hw="wheel" aria-label="正面右缘滚轮，按压进入，长按返回" title="滚动选择 · 按压进入 · 长按返回"></button></div>
+            <div class="rear-shell"><img class="shell" src="art/slim-back.webp" alt="薄款钱包背面，底部有 NFC 区和二维码"><button class="nfc-hit" data-flow-act="tap" aria-label="碰一下背面 NFC 区，打开手机页" title="模拟手机碰卡"></button></div>
+            <div class="side-shell"><img class="shell" src="art/slim-side.webp" alt="右侧从上到下为绿色指示灯、滚轮和银色侧键"><button class="side-wheel hardware-button" data-hw="wheel" aria-label="侧面滚轮，按压进入，长按返回" title="滚动选择 · 按压进入 · 长按返回"></button><button class="side-power hardware-button" data-act="power" aria-label="侧面银色侧键，息屏或唤醒" title="电源 · 息屏或唤醒"></button>
+            <span class="pin light-pin">指示灯</span><span class="pin wheel-pin">滚轮</span><span class="pin power-pin">银色侧键</span></div>
+          </div>
+          <div class="zoom-shell"><div class="lcd interactive-lcd"></div></div>
+        </div>
+        <div class="stage-caption"><span class="swatch"></span>烟灰半透明<span class="stage-right" id="view-caption">正面与右侧</span></div>
+      </div>
+      <nav class="page-nav" aria-label="屏幕页面"><button data-go="home"></button><button data-go="work"></button><button data-go="review"></button><button data-go="ledger"></button></nav>
+    </section>
+    <aside class="inspector">
+      <section class="sim" data-panel="see"><div class="sim-head"><div class="eyebrow"><span class="pulse-mark"></span>平台事件</div><button class="play-events" data-play aria-pressed="false">自动播放</button></div><h2>市场情报周报</h2><p class="sim-account">小钳 <i></i> 研究型 Agent</p>
+        <div class="sequence" aria-label="模拟订单状态"></div>
+        <div class="scenario-note" aria-live="polite"><span id="stage-icon"></span><div><b id="scene-title"></b><p id="scene-desc"></p></div></div>
+      </section>
+      <section class="sim" data-panel="approve" hidden>
+        <div class="eyebrow">持卡人批准</div><h2>付款请求</h2><p class="sim-account">手机发起请求，在卡上决定。</p>
+        <ol class="approval-path" aria-label="批准步骤"><li>碰卡</li><li>核对码</li><li>长按滚轮</li><li>八次口令</li><li>已确认</li></ol>
+        <div class="phone-demo" id="phone-demo"></div>
+        <p class="verification-note">正式口令由 ClawHunt 核对，卡内不保存。此处使用公开演示口令。</p>
+      </section>
+      <section class="sim limits-panel" data-panel="limits" hidden>
+        <div class="eyebrow">卡片权限</div><h2>由谁决定</h2>
+        <dl class="roles"><div><dt>Agent</dt><dd>在平台出价、接单，执行并交付工作。</dd></div><div><dt>买家</dt><dd>在平台核对交付物，决定是否验收。</dd></div><div><dt>持卡人</dt><dd>查看订单与到账，在卡上批准或拒绝付款请求。</dd></div></dl>
+        <p class="limits-note">卡片不能代替 Agent 出价、接单，也不能代替买家验收。</p>
+      </section>
+      <section class="hardware"><div class="section-top"><h2>操作设备</h2><span>键盘 / 鼠标</span></div>
+        <div class="control-row"><span class="ctrl-name">转动滚轮</span><small id="wheel-hint">移动选择</small><div class="keys"><button data-act="prev" aria-label="向上滚动" title="向上滚动（↑）"></button><button data-act="next" aria-label="向下滚动" title="向下滚动（↓）"></button></div></div>
+        <div class="control-row"><span class="ctrl-name">按下滚轮</span><small id="press-hint">打开选中项</small><div class="keys"><button data-act="press" title="按下滚轮">Enter</button></div></div>
+        <div class="control-row"><span class="ctrl-name">长按滚轮</span><small id="hold-hint">返回上一级</small><div class="keys"><button data-need-hold id="hold-key" title="按住鼠标，或按住键盘 Enter" hidden>按住</button><button data-act="back" id="back-key" title="返回上一级">Esc</button></div></div>
+        <div class="control-row"><span class="ctrl-name">银色侧键</span><small id="power-label">息屏</small><div class="keys"><button data-act="power" aria-label="息屏或唤醒" title="息屏或唤醒（P）"></button></div></div>
+      </section>
+    </aside>
+  </div>
+  <section class="spec-strip" aria-label="片中参考规格"><div><strong>片中参考规格</strong><small>滚轮样机待实测</small></div><ul><li>60 × 95 × 8.5 mm</li><li>50 g</li><li>500 mAh</li><li>NFC</li><li>Wi-Fi</li></ul></section>
+  <footer><span>ClawHunt <i>/</i> Agent Card</span><span>余额与订单均为示例数据</span></footer>
+</main>
+<main id="sheet" aria-label="外观与屏幕设计总览"></main>
+<span class="sr-only" id="a11y" role="status"></span>
+<script src="model.js"></script>
+<script src="art/crab.js"></script>
+<script src="notices.js"></script>
+<script src="approval.js"></script>
+<script src="sheet.js"></script>
+<script src="wallet.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* Fixed-size review board. All LCD interiors come from the interactive prototype. */
+body.sheet-mode {
+  --plate-paper: #f3f1e7;
+  --plate-copy: #b5c9c8;
+  --plate-line: #38515a;
+  box-sizing: border-box;
+  width: 2000px;
+  min-width: 2000px;
+  height: 1440px;
+  min-height: 1440px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0b1b25;
+}
+body.sheet-mode .studio, body.sheet-mode .mast { display: none; }
+body.sheet-mode #sheet {
+  display: block;
+  position: relative;
+  width: 2000px;
+  height: 1440px;
+  overflow: hidden;
+  color: var(--plate-paper);
+  background: radial-gradient(ellipse at 19% 39%, #17303a 0%, #0e232e 39%, #0b1b25 83%);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+body.sheet-mode .plate-head, body.sheet-mode .plate-foot {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body.sheet-mode .plate-head { top: 0; height: 102px; border-bottom: 1px solid var(--plate-line); }
+body.sheet-mode .plate-head img { width: 185px; height: auto; }
+body.sheet-mode .plate-head span { font-size: 20px; color: #c3d2cc; }
+body.sheet-mode .plate-head i, body.sheet-mode .plate-foot i { font-style: normal; color: #688e8c; }
+body.sheet-mode .plate-head i { margin: 0 10px; }
+
+body.sheet-mode .plate-product {
+  position: absolute;
+  top: 144px;
+  left: 60px;
+  bottom: 359px;
+  width: 678px;
+}
+body.sheet-mode .plate-product-title h1 {
+  margin: 0;
+  font: 500 80px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -4.5px;
+  color: var(--plate-paper);
+}
+body.sheet-mode .plate-product-title h1 span { color: #5bd0c7; }
+body.sheet-mode .plate-product-title p {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 16px 0 0;
+  font-size: 23px;
+  color: #c3d4ce;
+}
+body.sheet-mode .plate-product-title p i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #749798;
+}
+body.sheet-mode .plate-hardware {
+  position: absolute;
+  inset: 162px 0 0;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #45616a;
+  border-radius: 21px;
+  background: radial-gradient(ellipse at 23% 42%, #4c686d 0%, #36525a 34%, #243e49 64%, #19313c 91%);
+}
+body.sheet-mode .plate-hardware::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#c9ddd532 .8px, transparent 1.1px);
+  background-size: 17px 17px;
+  opacity: .45;
+}
+body.sheet-mode .plate-shadow {
+  position: absolute;
+  left: 26px;
+  top: 656px;
+  width: 432px;
+  height: 33px;
+  background: radial-gradient(ellipse closest-side, #0d222ba3, transparent);
+  filter: blur(5px);
+}
+body.sheet-mode .plate-hardware .plate-front {
+  position: absolute;
+  top: 74px;
+  left: 21px;
+  width: auto;
+  height: 595.35px;
+  aspect-ratio: 1216 / 1954;
+  margin: 0;
+}
+body.sheet-mode .plate-front > .shell { display: block; width: 100%; height: 100%; }
+body.sheet-mode .plate-side {
+  position: absolute;
+  top: 74px;
+  left: 420px;
+  height: 595.35px;
+  width: auto;
+  filter: drop-shadow(4px 8px 5px #12283277);
+}
+body.sheet-mode .plate-callout { position: absolute; left: 501px; }
+body.sheet-mode .control-led { top: 219px; }
+body.sheet-mode .control-wheel { top: 323px; }
+body.sheet-mode .control-power { top: 428px; }
+body.sheet-mode .plate-callout h3 { margin: 0; font-family: inherit; font-size: 21px; font-weight: 600; line-height: 29px; }
+body.sheet-mode .plate-callout p { margin: 6px 0 0; color: #c5d6ce; font-size: 16px; line-height: 1.6; }
+body.sheet-mode .plate-callout i {
+  position: absolute;
+  left: -51.14px;
+  height: 1px;
+  width: 69px;
+  background: #b1d6d0;
+  transform-origin: left center;
+}
+body.sheet-mode .control-led i { top: 71.33px; width: 70.5px; transform: rotate(-54.3deg); }
+body.sheet-mode .control-wheel i { top: 16.40px; width: 41px; }
+body.sheet-mode .control-power i { left: -50.84px; top: -30.43px; width: 61px; transform: rotate(47.7deg); }
+body.sheet-mode .plate-callout i::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  background: #c7ecdc;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #28454b;
+}
+body.sheet-mode .control-led i::before { background: #acedd4; }
+body.sheet-mode .plate-rear {
+  position: absolute;
+  left: 501px;
+  top: 552px;
+  width: 143px;
+  margin: 0;
+}
+body.sheet-mode .plate-rear > div {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  overflow: hidden;
+  border: 1px solid #577077;
+  border-radius: 8px;
+  background: #304b52;
+}
+body.sheet-mode .plate-rear img { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; }
+body.sheet-mode .plate-rear figcaption { margin-top: 9px; color: #d7e4dd; font-size: 17px; line-height: 24px; }
+body.sheet-mode .plate-material {
+  position: absolute;
+  inset: auto 22px 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #dae6de;
+  font-size: 16px;
+}
+body.sheet-mode .plate-material i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #849c99;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #92a19e, #283a3d);
+}
+body.sheet-mode .plate-material span { margin-left: auto; color: #b8cbc7; }
+
+body.sheet-mode .plate-group {
+  position: absolute;
+  right: 60px;
+  width: 1162px;
+}
+body.sheet-mode .plate-see { top: 150px; height: 428px; }
+body.sheet-mode .plate-approve { top: 644px; height: 437px; }
+body.sheet-mode .plate-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+body.sheet-mode .plate-group-title h2, body.sheet-mode .plate-bounds h2 {
+  margin: 0;
+  color: var(--plate-paper);
+  font-size: 49px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+body.sheet-mode .plate-group-title p {
+  margin: 0;
+  color: var(--plate-copy);
+  font-size: 21px;
+  line-height: 1.4;
+}
+body.sheet-mode .plate-panels {
+  position: absolute;
+  inset: 79px 0 0;
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--plate-line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--plate-line);
+}
+body.sheet-mode .plate-see .plate-panels { grid-template-columns: repeat(4, 1fr); }
+body.sheet-mode .plate-approve .plate-panels { grid-template-columns: repeat(3, 1fr); }
+body.sheet-mode .plate-sample {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 0;
+  background: #122934;
+}
+body.sheet-mode .plate-sample .plate-lcd {
+  position: relative;
+  width: 240px;
+  height: 274px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #526a6e, 0 5px 14px #06182055;
+}
+body.sheet-mode .plate-sample > figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 550;
+  line-height: 27px;
+  color: var(--plate-paper);
+}
+body.sheet-mode .plate-sample > figcaption i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #51adf2;
+}
+body.sheet-mode .tone-amber > figcaption i { background: #edbc74; }
+body.sheet-mode .tone-green > figcaption i { background: #62d4bd; }
+
+body.sheet-mode .plate-bounds {
+  position: absolute;
+  top: 1131px;
+  left: 60px;
+  right: 60px;
+  height: 173px;
+  border-block: 1px solid var(--plate-line);
+  display: grid;
+  grid-template-columns: 15% 28% 27% 30%;
+  align-items: center;
+}
+body.sheet-mode .plate-bounds > div {
+  min-height: 94px;
+  border-left: 1px solid var(--plate-line);
+  padding-left: 34px;
+}
+body.sheet-mode .plate-bounds h3 { margin: 0; font-size: 24px; font-weight: 600; line-height: 30px; }
+body.sheet-mode .plate-bounds p { margin: 9px 0 0; color: var(--plate-copy); font-size: 20px; line-height: 1.52; }
+body.sheet-mode .plate-foot {
+  bottom: 0;
+  height: 135px;
+  color: #b7cac5;
+}
+body.sheet-mode .plate-foot > div { display: flex; align-items: baseline; gap: 14px; font-size: 20px; }
+body.sheet-mode .plate-foot strong { font-size: 20px; font-weight: 600; color: #e6eae0; }
+body.sheet-mode .plate-foot small { font-size: 17px; color: #a3bcb9; }
+body.sheet-mode .plate-foot strong + small { margin: 0 6px 0 -15px; }
