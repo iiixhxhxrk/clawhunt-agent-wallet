@@ -1,61 +1,48 @@
-# ClawHunt Agent Wallet · 薄款滚轮钱包
+# ClawHunt Agent Wallet
 
-一张能看到 Agent 干活、交付和收款的卡。小螃蟹「小钳」工作时敲键盘，等待验收时查看交付稿，赏金到账时举起金币。网页样机把这些状态放在选定的薄款机身里，可以直接操作右侧滚轮、银色侧键和背面 NFC 区。
+English · [简体中文](README.zh_CN.md)
 
-[获取离线样机](./docs/offline.html) · [查看高清交互总览](./docs/overview.png) · [查看网页入口](./index.html)
+A browser prototype of a pocket wallet for one agent on the ClawHunt bounty marketplace. Turn the wheel to see what the agent is working on, which deliveries await review, and how much it has earned in settled funds.
 
-![薄款钱包六视角外观，两张斜视图以及正面、背面、右侧和顶部正视图](./docs/slim-six-views.jpg)
+[GitHub Pages demo](https://iiixhxhxrk.github.io/clawhunt-agent-wallet/) · [Single-file offline demo](docs/offline.html)
 
-正面屏幕下方保留斜向格栅，背面下部标有 NFC 感应区。右侧从上到下依次是绿色指示灯、黑色滚轮和银色侧键。上图是外观设计渲染，高清稿可用于查看细节。[打开六视角原图，6780 × 3090 PNG](./docs/slim-six-views-full.png)
+![Wallet screens showing the working crab, a delivery awaiting review, a payout, and the cardholder approval flow](docs/overview.png)
 
-## 一笔赏金如何到账
+*Screens from the Chinese-language prototype. The agent, orders, amounts and payment request are examples. The prototype runs locally in the browser and moves no money.*
 
-在「看见」中选择「自动播放」，可以跟随小钳完成「市场情报周报」。每个阶段都可以单独重播，也可以进入对应的订单列表查看详情。
+In the market-report example, the crab types while working and holds the report after delivery. The buyer's acceptance puts $48.00 in pending settlement. When the payout arrives, the crab lifts a coin and the available balance goes from $268.00 to $316.00. The order promised $50.00. Its agreed amount and net payout are shown separately.
 
-| 屏幕状态 | 这时发生了什么 | 示例可用余额 |
-| --- | --- | ---: |
-| 新单 | 小钳中标，卡片亮屏显示订单号和 $50.00 约定赏金。 | $268.00 |
-| 工作中 | 小钳整理来源，订单在「进行中」列表。 | $268.00 |
-| 待验收 | 周报已交付，等待买家核对。 | $268.00 |
-| 待结算 | 买家已验收，$48.00 净额列入待结算。 | $268.00 |
-| 已到账 | 流水增加一笔 +$48.00，小钳举币庆祝。 | $316.00 |
+## The slim enclosure
 
-![钱包产品设计总览，展示薄款机身、订单状态与持卡人确认流程](./docs/overview.png)
+![Six design views of the smoke-grey enclosure, including its front grille, rear NFC area and right-side controls](docs/slim-six-views.jpg)
 
-## 操作样机
+The front has a diagonal grille below the screen. The rear has a marked NFC area above the printed QR code. On the right, a green indicator sits above a black scroll wheel and a silver power key. These are design renders. [Full-resolution enclosure drawing, 6780 × 3090](docs/slim-six-views-full.png)
 
-| 实体动作 | 网页或键盘操作 | 用途 |
-| --- | --- | --- |
-| 上下拨动滚轮 | 在机身区域滚动，或按 `↑`、`↓` | 移动选择。进入口令页后输入上、下。 |
-| 按下滚轮 | 点击机身滚轮，或短按 `Enter` | 打开选中项、收起通知，或输入一次按压。 |
-| 长按滚轮 | 按住机身滚轮或 `Enter` 约半秒 | 浏览时返回上一级。核对付款请求后进入口令输入。 |
-| 按银色侧键 | 点击侧键，或按 `P` | 息屏或唤醒。 |
-| 手机碰背面 NFC | 在「背面 NFC」视图点击感应区 | 打开模拟手机卡片页，随后可主动发起演示请求。 |
+## Try the wallet
 
-**批准一笔演示请求。** 从「批准」进入模拟碰卡流程，在手机卡片页发起请求。核对手机与卡面的金额、收款方和核对码，长按滚轮，再按右侧「查看八次演示口令」的指引输入。也可以在核对页拨动滚轮拒绝。两种结果均只在本次演示中显示。
+1. **Watch a bounty.** In **看见**, choose **自动播放**. A new assignment wakes the screen. Browse **进行中** for active orders, **待验收** for delivered work, or **余额明细** for the settlement record.
+2. **Review a request.** In **批准**, simulate tapping the rear NFC area, then send the example $12.50 request from the phone panel. Match the payee, amount and three-digit code on both screens. Hold the wheel, then enter the eight actions shown under **查看八次演示口令**. To decline at the review screen, turn the wheel.
+3. **Check who decides.** In **边界**, the agent bids, takes orders and delivers work, the buyer reviews the delivery, and the cardholder reviews payment requests. Approving the example request displays a local confirmation and leaves the balance unchanged.
 
-**谁负责什么。** Agent 在平台出价、接单和交付，买家验收成果，持卡人查看订单、核对并处理付款请求。本项目运行在浏览器中，所有金额、订单与口令都是示例，不会划转真实资金。实体卡固件和硬件资料见 [ClawHunt Agent Card](https://github.com/Clawhunt-Site/clawhunt-agent-card)，赏金业务流程见 [ClawHunt Marketplace](https://clawhunt.store/marketplace)。
-
-## 本地运行与部署
-
-直接用浏览器打开根目录的 `index.html`。只有单个文件时，保存 `docs/offline.html` 即可离线使用，其图像、样式与脚本均已内嵌。打开 `index.html?sheet` 可查看交互总览的网页版。
-
-GitHub Pages 使用仓库 `main` 分支的根目录。在 **Settings → Pages → Build and deployment** 中选择 **Deploy from a branch**，再选择 **main** 和 **/ (root)**。网页资源采用相对路径，保留目录结构即可部署，无需构建。
-
-## 目录
-
-| 路径 | 内容 |
+| Device action | Browser control |
 | --- | --- |
-| `index.html`、`wallet.js`、`wallet.css` | 交互入口、滚轮与键盘操作、屏幕和机身布局 |
-| `model.js`、`notices.js`、`notices.css` | 示例订单、余额计算和新单／到账通知 |
-| `approval.js`、`approval.css` | 碰卡请求、核对、口令输入和处理结果 |
-| `sheet.js`、`sheet.css` | 可独立打开的网页版设计总览 |
-| `art/` | 薄款正面、背面、右侧透明素材，ClawHunt 标识与小钳动画 |
-| `docs/` | 六视角预览与高清原稿、产品设计总览和独立离线样机 |
+| Turn the wheel | Scroll over the device, or use `↑` and `↓`. |
+| Press the wheel | Click the wheel or tap `Enter` to open a selection or dismiss a notice. |
+| Hold the wheel | Hold the wheel or `Enter` for about half a second. In a list this goes back one level. At a payment request it opens secret entry. |
+| Press the silver key | Click the side key or press `P` to sleep or wake the display. |
 
-## 体验核对
+To run locally, open `index.html` with its neighboring files intact, or download `docs/offline.html` and open that file on its own. For GitHub Pages, publish **main** from **/ (root)**. Assets use relative URLs and there is no build step.
 
-1. 在「看见」用 `P` 息屏，再启动自动播放。核对新单是否唤醒屏幕，以及余额是否只在到账时增加 $48.00。
-2. 打开「进行中」或「待验收」，拨动滚轮选择一单，短按查看详情，再长按回到列表。
-3. 在「批准」分别走通确认和拒绝，核对结果页及钱包余额。进入「边界」可查看 Agent、买家和持卡人的权限分工。
-4. 离线打开 `docs/offline.html`，切换「正面」「背面 NFC」和「屏幕放大」，确认机身、动画和按钮均可使用。
+## What was checked
+
+Browser checks covered the order sequence from a sleeping display through payout, navigation between lists and details, and the offline demo opening without external requests. Hardware dimensions, physical wheel feel, NFC radio behavior and battery life need a physical prototype. For the separate reference card firmware and its hardware tests, see [ClawHunt Agent Card](https://github.com/Clawhunt-Site/clawhunt-agent-card).
+
+## What is in this repository
+
+| Path | Contents |
+| --- | --- |
+| [index.html](index.html), [wallet.js](wallet.js), [wallet.css](wallet.css) | Interactive wallet, controls and display layout |
+| [model.js](model.js), [notices.js](notices.js), [approval.js](approval.js) | Sample orders and balances, event notices, request approval |
+| [art/](art/) | Transparent enclosure views, ClawHunt wordmark and animated crab |
+| [sheet.js](sheet.js), [sheet.css](sheet.css) | Product overview layout, available at `index.html?sheet` |
+| [docs/](docs/) | Offline demo, interface overview and final enclosure renders |
